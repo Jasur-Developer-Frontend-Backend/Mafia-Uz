@@ -1,0 +1,43 @@
+        /* --- RESPONSIVE (MOBIL VA PLANSHET UCHUN) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            header .btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+            .hero {
+                padding: 60px 5% 40px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-btns .btn {
+                width: 100%;
+                text-align: center;
+            }
+            section {
+                padding: 40px 5%;
+            }
+            h2 {
+                font-size: 1.6rem;
+                margin-bottom: 25px;
+            }
+            .ad-banner {
+                padding: 25px 15px;
+            }
+            .ad-banner h3 {
+                font-size: 1.4rem;
+            }
+        }
