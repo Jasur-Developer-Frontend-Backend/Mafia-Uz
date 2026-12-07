@@ -3,224 +3,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mafia UZ — Telegram O'yin Boti</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Mafia UZ — Maxfiy Shahar O'yini</title>
     <style>
         :root {
-            --bg: #0d0d12;
-            --card: #161622;
-            --accent: #e50914;
-            --accent-hover: #ff1e27;
-            --text: #f1f1f1;
-            --muted: #9ca3af;
+            --bg: #061311;
+            --surface: #0c211e;
+            --surface-2: #122d29;
+            --copper: #e07a5f;
+            --copper-hover: #eb8c73;
+            --sand: #f4f1de;
+            --mint-muted: #8faea9;
+            --border: rgba(224, 122, 95, 0.28);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 90% 10%, rgba(224, 122, 95, 0.12) 0%, transparent 40%);
+            color: var(--sand);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
         header {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 8%; background: rgba(13, 13, 18, 0.9);
-            border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 100;
+            padding: 18px 7%; background: rgba(6, 19, 17, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(143, 174, 169, 0.15);
+            position: sticky; top: 0; z-index: 100;
         }
-        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text); }
-        .logo span { color: var(--accent); }
-        .btn {
-            background: var(--accent); color: #fff; padding: 12px 24px;
-            border-radius: 8px; text-decoration: none; font-weight: 600;
-            transition: 0.3s; display: inline-block; border: none; cursor: pointer;
-        }
-        .btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: 1.5px; color: var(--sand); }
+        .logo span { color: var(--copper); }
+        .nav-group { display: flex; gap: 12px; align-items: center; }
 
-        .hero {
-            text-align: center; padding: 90px 8% 70px;
-            background: radial-gradient(circle at top, #2a080c 0%, var(--bg) 70%);
+        .btn-primary {
+            background: var(--copper); color: #061311; padding: 11px 22px;
+            border-radius: 6px; text-decoration: none; font-weight: 700;
+            transition: 0.25s; display: inline-block;
         }
-        .version-badge {
-            display: inline-block; background: rgba(229, 9, 20, 0.15);
-            border: 1px solid var(--accent); color: #ff4d55;
-            padding: 5px 14px; border-radius: 20px; font-size: 0.85rem;
-            font-weight: 600; margin-bottom: 18px;
+        .btn-primary:hover { background: var(--copper-hover); transform: translateY(-2px); }
+        .btn-ghost {
+            border: 1px solid var(--border); color: var(--sand); padding: 10px 20px;
+            border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.25s;
         }
-        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
-        .hero h1 span { color: var(--accent); }
-        .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; }
-        .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-        .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--text); }
-        .btn-outline:hover { background: var(--accent); }
+        .btn-ghost:hover { background: rgba(224, 122, 95, 0.12); border-color: var(--copper); }
 
-        section { padding: 60px 8%; }
-        h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; }
-        .roles-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+        /* Split Hero (Noodatiy chap-o'ng tuzilish) */
+        .hero-split {
+            max-width: 1200px; margin: 0 auto; padding: 80px 7% 60px;
+            display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 40px; align-items: center;
         }
-        .role-card {
-            background: var(--card); padding: 25px; border-radius: 12px;
-            border: 1px solid #252538; transition: 0.3s;
+        .tag-line {
+            display: inline-block; color: var(--copper); font-weight: 700;
+            font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+            margin-bottom: 14px; border-left: 3px solid var(--copper); padding-left: 10px;
         }
-        .role-card:hover { border-color: var(--accent); transform: translateY(-5px); }
-        .role-icon { font-size: 2.5rem; margin-bottom: 10px; }
-        .role-card h3 { margin-bottom: 10px; color: #fff; }
-        .role-card p { color: var(--muted); font-size: 0.95rem; }
+        .hero-split h1 { font-size: 3.1rem; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+        .hero-split h1 span { color: var(--copper); }
+        .hero-split p { color: var(--mint-muted); font-size: 1.08rem; margin-bottom: 30px; max-width: 540px; }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-        .steps { background: #111119; }
-        .step-box { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
-        .step {
-            background: var(--card); padding: 20px; border-radius: 10px;
-            display: flex; align-items: center; gap: 15px;
+        .hero-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 16px; padding: 28px; position: relative;
         }
-        .step-num {
-            background: var(--accent); width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;
-        }
+        .hero-card-title { font-size: 0.9rem; color: var(--copper); font-weight: 700; margin-bottom: 15px; }
+        .live-stat { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .live-stat:last-child { border-bottom: none; }
+        .live-stat span { color: var(--mint-muted); }
 
-        .ad-banner {
-            background: linear-gradient(135deg, #1f0a0e, #161622);
-            border: 1px solid var(--accent); border-radius: 16px;
-            padding: 40px; text-align: center; max-width: 850px; margin: 0 auto;
+        /* Bento Grid Sections */
+        section { max-width: 1200px; margin: 0 auto; padding: 60px 7%; }
+        .sec-head { margin-bottom: 35px; }
+        .sec-head h2 { font-size: 2rem; font-weight: 800; }
+        .sec-head p { color: var(--mint-muted); margin-top: 6px; }
+
+        .bento-roles {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
         }
-        .ad-banner h3 { font-size: 1.8rem; margin-bottom: 12px; }
-        .ad-banner p { color: var(--muted); margin-bottom: 25px; }
-        .tariffs {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px; margin-bottom: 28px;
+        .role-item {
+            background: var(--surface); border: 1px solid rgba(143, 174, 169, 0.14);
+            border-radius: 14px; padding: 26px; display: flex; gap: 18px; align-items: flex-start;
+            transition: 0.3s;
         }
-        .tariff-card {
-            background: rgba(13, 13, 18, 0.7); border: 1px solid #332024;
-            padding: 20px; border-radius: 12px;
+        .role-item:hover { border-color: var(--copper); background: var(--surface-2); }
+        .role-emoji {
+            font-size: 2.2rem; background: rgba(224, 122, 95, 0.12);
+            padding: 12px; border-radius: 12px; flex-shrink: 0;
         }
-        .tariff-card.popular { border: 2px solid var(--accent); position: relative; }
-        .tariff-tag {
-            background: var(--accent); color: #fff; font-size: 0.75rem;
-            padding: 2px 10px; border-radius: 12px; font-weight: bold;
-            display: inline-block; margin-bottom: 8px;
+        .role-item h3 { font-size: 1.15rem; margin-bottom: 6px; color: var(--sand); }
+        .role-item p { color: var(--mint-muted); font-size: 0.93rem; }
+
+        /* Steps */
+        .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .step-box {
+            background: var(--surface); border-top: 3px solid var(--copper);
+            padding: 24px; border-radius: 10px;
         }
-        .tariff-price { font-size: 1.6rem; font-weight: bold; color: #fff; margin: 8px 0; }
+        .step-box b { color: var(--copper); font-size: 0.85rem; display: block; margin-bottom: 8px; }
+
+        /* Ads Section */
+        .ad-strip {
+            background: var(--surface); border: 1px solid var(--copper);
+            border-radius: 18px; padding: 40px;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center;
+        }
+        .tariff-list { display: flex; flex-direction: column; gap: 14px; }
+        .t-row {
+            background: var(--bg); border: 1px solid rgba(255,255,255,0.08);
+            padding: 16px 20px; border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .t-row.hot { border-color: var(--copper); }
+        .t-price { font-size: 1.35rem; font-weight: 800; color: var(--copper); }
 
         footer {
-            text-align: center; padding: 30px; color: var(--muted);
-            border-top: 1px solid #222; font-size: 0.9rem;
+            text-align: center; padding: 30px 7%; color: var(--mint-muted);
+            border-top: 1px solid rgba(143, 174, 169, 0.12); font-size: 0.88rem; margin-top: 30px;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 850px) {
+            .hero-split, .bento-roles, .steps-row, .ad-strip { grid-template-columns: 1fr; }
+            .hero-split { padding: 50px 5% 40px; }
+            .hero-split h1 { font-size: 2.2rem; }
             header { padding: 15px 5%; }
-            .logo { font-size: 1.2rem; }
-            header .btn { padding: 8px 14px; font-size: 0.85rem; }
-            .hero { padding: 60px 5% 40px; }
-            .hero h1 { font-size: 2rem; }
-            .hero p { font-size: 0.95rem; }
-            .hero-btns { flex-direction: column; width: 100%; }
-            .hero-btns .btn { width: 100%; text-align: center; }
             section { padding: 40px 5%; }
-            h2 { font-size: 1.6rem; margin-bottom: 25px; }
-            .ad-banner { padding: 25px 15px; }
-            .ad-banner h3 { font-size: 1.4rem; }
-            .tariff-price { font-size: 1.4rem; }
+            .nav-group .btn-ghost, .nav-group .btn-primary { padding: 8px 12px; font-size: 0.82rem; }
         }
     </style>
 </head>
 <body>
-        <header>
-        <div class="logo"><span>MAFIA</span> UZ</div>
-        <div style="display: flex; gap: 10px; align-items: center;">
-            <a href="updates.html" class="btn btn-outline" style="padding: 10px 16px;">📋 Yangilanishlar</a>
-            <a href="https://t.me/MafiaUzPlay_bot?startgroup=true" target="_blank" class="btn">+ Guruhga qo'shish</a>
+
+    <header>
+        <a href="index.html" class="logo" style="text-decoration: none;">MAFIA<span>.UZ</span></a>
+        <div class="nav-group">
+            <a href="updates.html" class="btn-ghost">📋 Yangilanishlar</a>
+            <a href="https://t.me/MafiaUzPlay_bot?startgroup=true" target="_blank" class="btn-primary">+ Guruhga qo'shish</a>
         </div>
     </header>
-    <div class="hero">
-        <div class="version-badge">🔥 Yangi v1.2.1 versiya ishga tushdi!</div>
-        <h1>Guruhingizni <span>jonlantiring!</span></h1>
-        <p>Do'stlaringiz bilan Telegram guruhlarda eng qiziqarli detektiv o'yin — Mafia Uz o'ynang. Avtomatik taymerlar, yashirin rollar va tezkor tizim!</p>
-        <div class="hero-btns">
-            <a href="https://t.me/MafiaUzPlay_bot?startgroup=true&admin=delete_messages+restrict_members+pin_messages+manage_chat" target="_blank" class="btn">🚀 Guruhga qo'shish</a>
-            <a href="https://t.me/MafiaUzPlay_bot" target="_blank" class="btn btn-outline">🤖 Botga o'tish</a>
+
+    <div class="hero-split">
+        <div>
+            <div class="tag-line">VERSIYA v1.2.1 • TELEGRAM O'YIN BOTI</div>
+            <h1>Tun tushganda <span>haqiqiy o'yin</span> boshlanadi.</h1>
+            <p>Do'stlaringiz bilan Telegram guruhida eng qiziqarli detektiv o'yinni o'ynang. Yashirin rollar, avtomatik taymerlar va toza o'zbekcha muhit.</p>
+            <div class="hero-actions">
+                <a href="https://t.me/MafiaUzPlay_bot?startgroup=true&admin=delete_messages+restrict_members+pin_messages+manage_chat" target="_blank" class="btn-primary">🚀 Guruhga qo'shish</a>
+                <a href="https://t.me/MafiaUzPlay_bot" target="_blank" class="btn-ghost">🤖 Botni ochish</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-card-title">📊 LOYIHA KO'RSATKICHLARI</div>
+            <div class="live-stat"><span>Server holati</span><b style="color: #4ade80;">● 24/7 Onlayn</b></div>
+            <div class="live-stat"><span>O'yin tili</span><b>100% O'zbekcha</b></div>
+            <div class="live-stat"><span>Joriy versiya</span><b style="color: var(--copper);">v1.2.1</b></div>
+            <div class="live-stat"><span>Yangilanish kuni</span><b>Har Shanba</b></div>
         </div>
     </div>
 
     <section>
-        <h2>O'yindagi Asosiy Rollar</h2>
-        <div class="roles-grid">
-            <div class="role-card">
-                <div class="role-icon">🤵🏻</div>
-                <h3>Don (Mafia sardori)</h3>
-                <p>Tunda uyg'onadi va shahardagi tinch aholidan kimni yo'q qilishni hal qiladi.</p>
-            </div>
-            <div class="role-card">
-                <div class="role-icon">🕵️‍♂️</div>
-                <h3>Komissar</h3>
-                <p>Shahar himoyachisi. Har tunda bir o'yinchining hujjatini tekshirib, Mafia ekanini aniqlaydi.</p>
-            </div>
-            <div class="role-card">
-                <div class="role-icon">👨🏻‍⚕️</div>
-                <h3>Doktor</h3>
-                <p>Tunda bir kishini davolaydi. Agar Mafia o'sha odamga hujum qilsa, uni o'limdan saqlab qoladi.</p>
-            </div>
-            <div class="role-card">
-                <div class="role-icon">👨🏻‍🌾</div>
-                <h3>Tinch aholi</h3>
-                <p>Kunduzgi muhokamalarda mantiq va kuzatuvchanlik orqali Mafiani topib, ovoz berishda osadi.</p>
-            </div>
+        <div class="sec-head">
+            <h2>Shahardagi Asosiy Rollar</h2>
+            <p>Har bir ishtirokchiga o'yin boshida maxfiy rol beriladi</p>
         </div>
-    </section>
-
-    <section class="steps">
-        <h2>Qanday o'ynaladi?</h2>
-        <div class="step-box">
-            <div class="step"><div class="step-num">1</div><div>Botni guruhingizga qo'shing va <b>Admin</b> huquqini bering.</div></div>
-            <div class="step"><div class="step-num">2</div><div>Har bir ishtirokchi botning shaxsiy chatiga kirib <b>/start</b> bossin.</div></div>
-            <div class="step"><div class="step-num">3</div><div>Guruhda <b>/mafia</b> buyrug'ini yozing va kamida 4 kishi yig'ilgach o'yinni boshlang!</div></div>
-        </div>
-    </section>
-
-    <section>
-        <h2>Nega aynan Mafia UZ?</h2>
-        <div class="roles-grid">
-            <div class="role-card">
-                <div class="role-icon">⚡</div>
-                <h3>24/7 Tezkor Server</h3>
-                <p>Kuchli bulutli serverda ishlaydi, katta guruhlarda ham umuman qotmaydi va kechikmaydi.</p>
+        <div class="bento-roles">
+            <div class="role-item">
+                <div class="role-emoji">🤵🏻</div>
+                <div>
+                    <h3>Don (Mafia sardori)</h3>
+                    <p>Tunda uyg'onadi va shahar aholisidan kimni yo'q qilishni hal qiladi.</p>
+                </div>
             </div>
-            <div class="role-card">
-                <div class="role-icon">🇺🇿</div>
-                <h3>100% O'zbek Tilida</h3>
-                <p>Barcha rollar, tungi harakatlar va ovoz berish jarayonlari tushunarli o'zbek tilida.</p>
+            <div class="role-item">
+                <div class="role-emoji">🕵️‍♂️</div>
+                <div>
+                    <h3>Komissar</h3>
+                    <p>Shahar himoyachisi. Tunda o'yinchilarni tekshirib, Mafiani fosh etadi.</p>
+                </div>
             </div>
-            <div class="role-card">
-                <div class="role-icon">🔄</div>
-                <h3>Haftalik Yangilanish</h3>
-                <p>Har shanba kuni botga yangi funksiyalar va qiziqarli o'yin rejimlari qo'shib boriladi.</p>
+            <div class="role-item">
+                <div class="role-emoji">👨🏻‍⚕️</div>
+                <div>
+                    <h3>Doktor</h3>
+                    <p>Tunda bir kishini davolaydi va uni Mafia hujumidan saqlab qoladi.</p>
+                </div>
+            </div>
+            <div class="role-item">
+                <div class="role-emoji">👨🏻‍🌾</div>
+                <div>
+                    <h3>Tinch aholi</h3>
+                    <p>Kunduzgi muhokamalarda mantiq orqali Mafiani topib, ovoz berishda osadi.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <section>
-        <div class="ad-banner">
-            <h3>📢 Guruhlarda reklama bermoqchimisiz?</h3>
-            <p>Bot orqali faol o'yinchilarga o'z kanalingiz yoki botingizni reklama qiling. Har bir o'yin yakunida sizning e'loningiz chiqadi!</p>
-            
-            <div class="tariffs">
-                <div class="tariff-card">
-                    <h4>1 Kunlik Reklama</h4>
-                    <div class="tariff-price">10,000 so'm</div>
-                    <p style="margin:0; font-size:0.9rem;">24 soat davomida barcha o'yinlarda chiqadi</p>
-                </div>
-                <div class="tariff-card popular">
-                    <div class="tariff-tag">ENG FOYDALI</div>
-                    <h4>1 Haftalik Reklama</h4>
-                    <div class="tariff-price">20,000 so'm</div>
-                    <p style="margin:0; font-size:0.9rem;">7 kun davomida uzluksiz reklama</p>
+        <div class="sec-head">
+            <h2>Qanday Boshlanadi?</h2>
+            <p>3 ta oddiy qadam bilan o'yinni ishga tushiring</p>
+        </div>
+        <div class="steps-row">
+            <div class="step-box">
+                <b>01 / SOZLASH</b>
+                <p>Botni guruhingizga qo'shing va <b>Admin</b> huquqini bering.</p>
+            </div>
+            <div class="step-box">
+                <b>02 / RO'YXAT</b>
+                <p>Har bir o'yinchi bot lichkasiga kirib <b>/start</b> tugmasini bossin.</p>
+            </div>
+            <div class="step-box">
+                <b>03 / START</b>
+                <p>Guruhda <b>/mafia</b> yozing va kamida 4 kishi yig'ilgach o'yinni boshlang!</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="ad-strip">
+            <div>
+                <div class="tag-line">HAMKORLIK VA REKLAMA</div>
+                <h2 style="font-size: 1.9rem; margin-bottom: 12px;">O'z kanalingizni minglab o'yinchilarga taniting</h2>
+                <p style="color: var(--mint-muted); margin-bottom: 22px;">Har bir o'yin yakunida sizning e'loningiz barcha guruhlarda avtomatik chiqadi.</p>
+                <div class="hero-actions">
+                    <a href="https://t.me/Zhasurbekuralov" target="_blank" class="btn-primary">✍️ Telegramdan yozish</a>
+                    <a href="mailto:jaskajavo201517@gmail.com" class="btn-ghost">📧 Email yuborish</a>
                 </div>
             </div>
-                        <div class="hero-btns">
-                <a href="https://t.me/Zhasurbekuralov" target="_blank" class="btn">✍️ Telegram orqali bog'lanish</a>
-                <a href="mailto:jaskajavo201517@gmail.com" class="btn btn-outline">📧 Email orqali bog'lanish</a>
+
+            <div class="tariff-list">
+                <div class="t-row">
+                    <div>
+                        <b>1 Kunlik Reklama</b>
+                        <div style="font-size: 0.85rem; color: var(--mint-muted);">24 soat uzluksiz</div>
+                    </div>
+                    <div class="t-price">10,000 so'm</div>
+                </div>
+                <div class="t-row hot">
+                    <div>
+                        <b>1 Haftalik Reklama 🔥</b>
+                        <div style="font-size: 0.85rem; color: var(--mint-muted);">7 kun davomida (Eng foydali)</div>
+                    </div>
+                    <div class="t-price">20,000 so'm</div>
+                </div>
             </div>
         </div>
     </section>
 
     <footer>
         <p>&copy; 2026 Mafia Site UZ. Barcha huquqlar himoyalangan va J.Uralov ga tegishli.</p>
-        <p style="margin-top: 8px; font-size: 0.85rem; color: #6b7280;">
-            Bot versiyasi: <span style="color: #e50914; font-weight: bold;">v1.2.1</span> | Oxirgi yangilanish: Dekabr 2026
+        <p style="margin-top: 6px; font-size: 0.82rem;">
+            Bot versiyasi: <span style="color: var(--copper); font-weight: bold;">v1.2.1</span> | Oxirgi yangilanish: Dekabr 2026
         </p>
     </footer>
 
