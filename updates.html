@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Versiyasi v1.2.1 — Mafia UZ</title>
+    <style>
+        :root {
+            --bg: #0d0d12; --card: #161622; --accent: #e50914;
+            --accent-hover: #ff1e27; --text: #f1f1f1; --muted: #9ca3af;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: rgba(13, 13, 18, 0.9);
+            border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .btn-outline {
+            background: transparent; border: 2px solid var(--accent); color: var(--text);
+            padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.3s;
+        }
+        .btn-outline:hover { background: var(--accent); }
+        section { padding: 70px 8%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        h1 { text-align: center; font-size: 2.2rem; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: var(--muted); margin-bottom: 40px; }
+        .log-card {
+            max-width: 750px; width: 100%; margin: 0 auto;
+            background: linear-gradient(145deg, #1a1a28, #13131d);
+            border: 1px solid var(--accent); border-left: 5px solid var(--accent);
+            padding: 30px; border-radius: 14px; box-shadow: 0 10px 30px rgba(229, 9, 20, 0.12);
+        }
+        .log-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+            padding-bottom: 14px; border-bottom: 1px solid #2a2a3d;
+        }
+        .log-ver {
+            background: var(--accent); color: #fff; font-weight: bold;
+            padding: 5px 14px; border-radius: 8px; font-size: 1rem; margin-right: 10px;
+        }
+        .log-title { font-size: 1.25rem; font-weight: bold; }
+        .log-date { color: var(--muted); font-size: 0.9rem; }
+        .log-list { list-style: none; color: #e5e7eb; font-size: 1.05rem; }
+        .log-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        footer { text-align: center; padding: 25px; color: var(--muted); border-top: 1px solid #222; font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            section { padding: 40px 5%; }
+            h1 { font-size: 1.7rem; }
+            .log-card { padding: 20px; }
+            .log-title { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span>MAFIA</span> UZ</a>
+        <a href="index.html" class="btn-outline">⬅️ Asosiy sahifa</a>
+    </header>
+
+    <section>
+        <h1>🤖 Bot Yangilanishlari</h1>
+
+        <div class="log-card">
+            <div class="log-header">
+                <div>
+                    <span class="log-ver">v1.2.1</span>
+                    <span class="log-title">Admin Abuse & Tezkor Tizim</span>
+                </div>
+                <span class="log-date">📅 5-Dekabr, 2026</span>
+            </div>
+            <ul class="log-list">
+                <li>✅ Botga maxsus <b>Admin Abuse (Troll)</b> boshqaruv paneli qo'shildi.</li>
+                <li>✅ O'yin ichida rol o'zgartirish, chaqmoq urishi va God Mode rejimlari sozlandi.</li>
+                <li>✅ Bosqichlarni (tun/kun) tezkor o'tkazish va sirli xabar yuborish qo'shildi.</li>
+                <li>✅ Botning umumiy tezligi va 24/7 barqaror ishlashi yaxshilandi.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Mafia Site UZ. Barcha huquqlar himoyalangan va J.Uralov ga tegishli.</p>
+    </footer>
+</body>
+</html>
