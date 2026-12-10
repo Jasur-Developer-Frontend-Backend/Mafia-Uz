@@ -16,6 +16,7 @@
             --border: rgba(224, 122, 95, 0.28);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
         body {
             background-color: var(--bg);
             background-image: radial-gradient(circle at 90% 10%, rgba(224, 122, 95, 0.12) 0%, transparent 40%);
@@ -47,7 +48,7 @@
         }
         .btn-ghost:hover { background: rgba(224, 122, 95, 0.12); border-color: var(--copper); }
 
-        /* Split Hero (Noodatiy chap-o'ng tuzilish) */
+        /* Split Hero */
         .hero-split {
             max-width: 1200px; margin: 0 auto; padding: 80px 7% 60px;
             display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 40px; align-items: center;
@@ -71,15 +72,18 @@
         .live-stat:last-child { border-bottom: none; }
         .live-stat span { color: var(--mint-muted); }
 
-        /* Bento Grid Sections */
+        /* Sections */
         section { max-width: 1200px; margin: 0 auto; padding: 60px 7%; }
         .sec-head { margin-bottom: 35px; }
         .sec-head h2 { font-size: 2rem; font-weight: 800; }
         .sec-head p { color: var(--mint-muted); margin-top: 6px; }
 
-        .bento-roles {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
-        }
+       .bento-roles {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px;
+}
+.bento-roles .role-item { grid-column: span 2; }
+.bento-roles .role-item:nth-child(-n+2) { grid-column: span 3; }
+
         .role-item {
             background: var(--surface); border: 1px solid rgba(143, 174, 169, 0.14);
             border-radius: 14px; padding: 26px; display: flex; gap: 18px; align-items: flex-start;
@@ -121,13 +125,28 @@
             border-top: 1px solid rgba(143, 174, 169, 0.12); font-size: 0.88rem; margin-top: 30px;
         }
 
+        /* --- RESPONSIVE (MOBIL VA PLANSHET) --- */
         @media (max-width: 850px) {
             .hero-split, .bento-roles, .steps-row, .ad-strip { grid-template-columns: 1fr; }
             .hero-split { padding: 50px 5% 40px; }
             .hero-split h1 { font-size: 2.2rem; }
+            .hero-split p { font-size: 0.95rem; }
             header { padding: 15px 5%; }
+            .logo { font-size: 1.2rem; }
             section { padding: 40px 5%; }
+            .sec-head h2 { font-size: 1.6rem; }
             .nav-group .btn-ghost, .nav-group .btn-primary { padding: 8px 12px; font-size: 0.82rem; }
+            header { flex-wrap: wrap; gap: 10px; }
+            .nav-group { width: 100%; gap: 8px; }
+            .nav-group a { flex: 1; text-align: center; white-space: nowrap; padding: 8px 6px; font-size: 0.8rem; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions a { width: 100%; text-align: center; }
+            .ad-strip { padding: 25px 15px; }
+            .bento-roles .role-item,
+.bento-roles .role-item:nth-child(-n+2) { grid-column: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
@@ -136,6 +155,7 @@
     <header>
         <a href="index.html" class="logo" style="text-decoration: none;">MAFIA<span>.UZ</span></a>
         <div class="nav-group">
+            <a href="roles.html" class="btn-ghost">🎭 Rollar</a>
             <a href="updates.html" class="btn-ghost">📋 Yangilanishlar</a>
             <a href="https://t.me/MafiaUzPlay_bot?startgroup=true" target="_blank" class="btn-primary">+ Guruhga qo'shish</a>
         </div>
@@ -161,7 +181,7 @@
         </div>
     </div>
 
-    <section>
+    <section id="rollar">
         <div class="sec-head">
             <h2>Shahardagi Asosiy Rollar</h2>
             <p>Har bir ishtirokchiga o'yin boshida maxfiy rol beriladi</p>
@@ -171,21 +191,28 @@
                 <div class="role-emoji">🤵🏻</div>
                 <div>
                     <h3>Don (Mafia sardori)</h3>
-                    <p>Tunda uyg'onadi va shahar aholisidan kimni yo'q qilishni hal qiladi.</p>
+                    <p>Mafia rahbari. Tunda uyg'onadi va shahar aholisidan kimni yo'q qilishni hal qiladi.</p>
+                </div>
+            </div>
+            <div class="role-item">
+                <div class="role-emoji">🔪</div>
+                <div>
+                    <h3>Mafia</h3>
+                    <p>Donning sodiq yordamchisi. Tunda u bilan birga hujum qiladi, kunduzi esa o'zini tinch aholidek tutadi.</p>
                 </div>
             </div>
             <div class="role-item">
                 <div class="role-emoji">🕵️‍♂️</div>
                 <div>
                     <h3>Komissar</h3>
-                    <p>Shahar himoyachisi. Tunda o'yinchilarni tekshirib, Mafiani fosh etadi.</p>
+                    <p>Shahar himoyachisi. Tunda o'yinchilarni tekshirib, Don va Mafiani fosh etadi.</p>
                 </div>
             </div>
             <div class="role-item">
                 <div class="role-emoji">👨🏻‍⚕️</div>
                 <div>
                     <h3>Doktor</h3>
-                    <p>Tunda bir kishini davolaydi va uni Mafia hujumidan saqlab qoladi.</p>
+                    <p>Tunda bir kishini davolaydi va uni Mafia hujumidan omon saqlab qoladi.</p>
                 </div>
             </div>
             <div class="role-item">
@@ -197,6 +224,7 @@
             </div>
         </div>
     </section>
+
 
     <section>
         <div class="sec-head">
@@ -259,4 +287,3 @@
 
 </body>
 </html>
-

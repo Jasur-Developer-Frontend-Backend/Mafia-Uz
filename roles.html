@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rollar ochilishi — Mafia.uz</title>
+    <style>
+        :root {
+            --bg: #061311; --surface: #0c211e; --surface-2: #122d29; --copper: #e07a5f;
+            --sand: #f4f1de; --mint-muted: #8faea9; --border: rgba(224, 122, 95, 0.28);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: var(--bg); color: var(--sand); line-height: 1.6;
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 7%; background: rgba(6, 19, 17, 0.88);
+            border-bottom: 1px solid rgba(143, 174, 169, 0.15);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: 1.5px; color: var(--sand); text-decoration: none; }
+        .logo span { color: var(--copper); }
+        .btn-ghost {
+            border: 1px solid var(--border); color: var(--sand); padding: 10px 20px;
+            border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.25s;
+        }
+        .btn-ghost:hover { background: rgba(224, 122, 95, 0.12); border-color: var(--copper); }
+        section { padding: 70px 7%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        h1 { text-align: center; font-size: 2.1rem; margin-bottom: 8px; }
+        .subtitle { text-align: center; color: var(--mint-muted); margin-bottom: 35px; }
+
+        .log-card {
+            max-width: 750px; width: 100%; margin: 0 auto 20px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-left: 5px solid var(--copper); padding: 30px; border-radius: 14px;
+            cursor: pointer; transition: 0.25s;
+        }
+        .log-card:hover { border-color: var(--copper); background: var(--surface-2); transform: translateY(-3px); }
+        .log-card.active {
+            border-color: var(--copper); background: var(--surface-2);
+            box-shadow: 0 0 0 1px var(--copper), 0 10px 30px rgba(224, 122, 95, 0.12);
+        }
+        .log-card:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+        .log-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+            padding-bottom: 14px; border-bottom: 1px solid rgba(143, 174, 169, 0.15);
+        }
+        .log-ver {
+            background: var(--copper); color: #061311; font-weight: 800;
+            padding: 4px 12px; border-radius: 6px; font-size: 0.95rem; margin-right: 10px;
+            border: 1px solid var(--copper); transition: 0.25s;
+        }
+        .log-card:not(.active) .log-ver { background: transparent; color: var(--copper); }
+        .log-title { font-size: 1.2rem; font-weight: bold; }
+        .log-date { color: var(--mint-muted); font-size: 0.9rem; }
+        .log-list { list-style: none; color: var(--sand); font-size: 1.02rem; }
+        .log-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .log-list li:last-child { margin-bottom: 0; }
+        .log-list .note { color: var(--mint-muted); font-size: 0.92rem; }
+        .unlock-status { max-width: 750px; margin: 6px auto 0; text-align: center; color: var(--mint-muted); min-height: 26px; }
+        .unlock-status b { color: var(--copper); }
+
+        footer {
+            text-align: center; padding: 25px 7%; color: var(--mint-muted);
+            border-top: 1px solid rgba(143, 174, 169, 0.12); font-size: 0.88rem;
+        }
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            section { padding: 40px 5%; }
+            h1 { font-size: 1.7rem; }
+            .log-card { padding: 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">MAFIA<span>.UZ</span></a>
+        <a href="index.html" class="btn-ghost">⬅️ Asosiy sahifa</a>
+    </header>
+
+    <section>
+        <h1>🎭 Rollar qachon ochiladi?</h1>
+        <p class="subtitle">O'yinchilar soniga bosing va qaysi rollar ochilishini ko'ring</p>
+
+        <!-- Har bir karta = o'yinchilar soni. Yangisini qo'shish uchun kartani nusxalang -->
+        <div class="log-card" data-count="4" data-all="Don, Komissar, Doktor, Tinch aholi" tabindex="0" role="button" aria-pressed="false">
+            <div class="log-header">
+                <div>
+                    <span class="log-ver">4 kishi</span>
+                    <span class="log-title">Boshlang'ich rollar</span>
+                </div>
+                <span class="log-date">🎭 4 ta rol</span>
+            </div>
+            <ul class="log-list">
+                <li>✅ <b>Don</b> — Mafia sardori, tunda kimni yo'q qilishni hal qiladi.</li>
+                <li>✅ <b>Komissar</b> — tunda o'yinchilarni tekshirib, Mafiani fosh etadi.</li>
+                <li>✅ <b>Doktor</b> — tunda bir kishini davolaydi.</li>
+                <li>✅ <b>Tinch aholi</b> — kunduzgi ovoz berishda Mafiani topadi.</li>
+            </ul>
+        </div>
+
+        <div class="log-card" data-count="5" data-all="Don, Komissar, Doktor, Tinch aholi, Mafia" tabindex="0" role="button" aria-pressed="false">
+            <div class="log-header">
+                <div>
+                    <span class="log-ver">5 kishi</span>
+                    <span class="log-title">Mafia roli qo'shiladi</span>
+                </div>
+                <span class="log-date">🎭 5 ta rol</span>
+            </div>
+            <ul class="log-list">
+                <li>🆕 <b>Mafia</b> — Donning yordamchisi, tunda u bilan birga hujum qiladi.</li>
+                <li class="note">➕ Oldingi 4 ta rol ham o'yinda qoladi.</li>
+            </ul>
+        </div>
+
+        <div class="unlock-status" id="unlockStatus"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Mafia Site UZ. Barcha huquqlar himoyalangan va J.Uralov ga tegishli.</p>
+    </footer>
+
+    <script>
+    (function () {
+        var cards = document.querySelectorAll(".log-card");
+        var status = document.getElementById("unlockStatus");
+
+        function setActive(card) {
+            cards.forEach(function (c) {
+                var on = c === card;
+                c.classList.toggle("active", on);
+                c.setAttribute("aria-pressed", on);
+            });
+            var all = card.dataset.all;
+            status.innerHTML = "<b>" + card.dataset.count + " kishi</b> bilan jami " + all.split(",").length + " ta rol: " + all + ".";
+        }
+
+        cards.forEach(function (c) {
+            c.addEventListener("click", function () { setActive(c); });
+            c.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActive(c); }
+            });
+        });
+
+        setActive(cards[0]);
+    })();
+    </script>
+</body>
+</html>
